@@ -42,4 +42,7 @@ ENV/
 
 # SQLite Database Files
 *.db
+*.db-wal
+*.db-shm
+*.db-journal
 *.sqlite3

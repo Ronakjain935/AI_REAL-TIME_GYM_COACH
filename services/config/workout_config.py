@@ -7,6 +7,73 @@ EXERCISE_OPTIONS=[
 ]
 
 
+WEEKLY_FULL_BODY_PLAN = [
+    {
+        "day": "Monday",
+        "focus": "Lower Body & Chest Push",
+        "intensity": "Moderate",
+        "exercises": [
+            {"name": "Squats", "sets": 3, "reps": 12, "target": "Quads, Glutes, Core"},
+            {"name": "Push-ups", "sets": 3, "reps": 10, "target": "Chest, Triceps, Core"},
+        ],
+    },
+    {
+        "day": "Tuesday",
+        "focus": "Shoulders & Arms Sculpt",
+        "intensity": "Moderate",
+        "exercises": [
+            {"name": "Shoulder Press", "sets": 3, "reps": 10, "target": "Deltoids, Triceps, Core"},
+            {"name": "Biceps Curls (Dumbbell)", "sets": 3, "reps": 12, "target": "Biceps, Forearms"},
+        ],
+    },
+    {
+        "day": "Wednesday",
+        "focus": "Leg Strength & Balance",
+        "intensity": "High",
+        "exercises": [
+            {"name": "Lunges", "sets": 3, "reps": 10, "target": "Quads, Hamstrings, Balance"},
+            {"name": "Squats", "sets": 3, "reps": 10, "target": "Glutes, Lower Body Endurance"},
+        ],
+    },
+    {
+        "day": "Thursday",
+        "focus": "Active Recovery & Light Core",
+        "intensity": "Light",
+        "exercises": [
+            {"name": "Push-ups", "sets": 2, "reps": 8, "target": "Mobility, Controlled Form"},
+        ],
+    },
+    {
+        "day": "Friday",
+        "focus": "Upper Body Power",
+        "intensity": "High",
+        "exercises": [
+            {"name": "Push-ups", "sets": 3, "reps": 12, "target": "Chest, Shoulders"},
+            {"name": "Shoulder Press", "sets": 3, "reps": 12, "target": "Overhead Strength"},
+            {"name": "Biceps Curls (Dumbbell)", "sets": 3, "reps": 12, "target": "Arm Hypertrophy"},
+        ],
+    },
+    {
+        "day": "Saturday",
+        "focus": "Full-Body All-5 Circuit",
+        "intensity": "High",
+        "exercises": [
+            {"name": "Squats", "sets": 3, "reps": 12, "target": "Lower Body Foundation"},
+            {"name": "Push-ups", "sets": 3, "reps": 10, "target": "Upper Body Push"},
+            {"name": "Biceps Curls (Dumbbell)", "sets": 3, "reps": 12, "target": "Arm Pull & Control"},
+            {"name": "Shoulder Press", "sets": 3, "reps": 10, "target": "Shoulders & Core"},
+            {"name": "Lunges", "sets": 3, "reps": 10, "target": "Unilateral Leg Stability"},
+        ],
+    },
+    {
+        "day": "Sunday",
+        "focus": "Rest & Muscle Recovery",
+        "intensity": "Rest",
+        "exercises": [],
+    },
+]
+
+
 POSE_CONNECTIONS = [
     (11, 12), (11, 13), (13, 15), (12, 14), (14, 16),       # Shoulders & Arms
     (11, 23), (12, 24), (23, 24),                           # Torso / Hips

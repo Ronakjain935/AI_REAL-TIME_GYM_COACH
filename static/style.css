@@ -1,17 +1,16 @@
 /* ==========================================================================
-   AI REAL-TIME GYM COACH - ADVANCED GLASSMORPHISM DESIGN SYSTEM
+   AI REAL-TIME GYM COACH - GLASSMORPHISM DESIGN SYSTEM
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-/* --- CSS Design System & Variables --- */
 :root {
     --bg-main: #070A12;
-    --bg-card: rgba(15, 23, 42, 0.72);
-    --bg-card-hover: rgba(30, 41, 59, 0.85);
+    --bg-card: rgba(15, 23, 42, 0.76);
+    --bg-card-hover: rgba(30, 41, 59, 0.88);
     --bg-sidebar: rgba(11, 15, 25, 0.96);
     --bg-glass: rgba(255, 255, 255, 0.03);
-    
+
     --primary-cyan: #00F2FE;
     --primary-blue: #3B82F6;
     --accent-emerald: #10B981;
@@ -21,36 +20,31 @@
 
     --gradient-hero: linear-gradient(135deg, #00F2FE 0%, #3B82F6 50%, #8B5CF6 100%);
     --gradient-card: linear-gradient(135deg, rgba(0, 242, 254, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
-    --gradient-success: linear-gradient(135deg, #10B981 0%, #059669 100%);
-    --gradient-warning: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
-    --gradient-danger: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
 
     --glow-cyan: rgba(0, 242, 254, 0.25);
     --glow-emerald: rgba(16, 185, 129, 0.3);
-    --glow-purple: rgba(139, 92, 246, 0.25);
-    
+
     --text-primary: #F8FAFC;
     --text-secondary: #94A3B8;
     --text-muted: #64748B;
-    
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-active: rgba(0, 242, 254, 0.4);
-    
+
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --border-active: rgba(0, 242, 254, 0.45);
+
     --radius-sm: 8px;
     --radius-md: 14px;
     --radius-lg: 20px;
-    --radius-xl: 28px;
-    
+
     --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     --font-heading: 'Outfit', -apple-system, sans-serif;
     --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
 }
 
-/* --- Global Body & Streamlit Overrides --- */
+/* --- Global Background & Typography --- */
 html, body, [data-testid="stAppViewContainer"] {
     font-family: var(--font-body) !important;
     background-color: var(--bg-main) !important;
-    background-image: 
+    background-image:
         radial-gradient(circle at 50% -10%, rgba(0, 242, 254, 0.12) 0%, transparent 60%),
         radial-gradient(circle at 100% 60%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
         radial-gradient(circle at 0% 90%, rgba(16, 185, 129, 0.06) 0%, transparent 50%) !important;
@@ -72,23 +66,22 @@ header[data-testid="stHeader"] {
     font-family: 'Material Symbols Rounded', 'Material Icons', sans-serif !important;
 }
 
-/* --- Layout Container --- */
+/* --- Main Container --- */
+[data-testid="stMainBlockContainer"],
 .main .block-container {
-    max-width: 960px !important;
+    max-width: 1240px !important;
     padding-top: 1.5rem !important;
-    padding-bottom: 4rem !important;
+    padding-bottom: 3.5rem !important;
 }
 
-/* --- Typography --- */
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading) !important;
     letter-spacing: -0.025em !important;
     color: var(--text-primary) !important;
-    margin-bottom: 0.5rem !important;
 }
 
 .hero-title {
-    font-size: 2.5rem !important;
+    font-size: 2.35rem !important;
     font-weight: 900 !important;
     background: var(--gradient-hero) !important;
     -webkit-background-clip: text !important;
@@ -96,51 +89,134 @@ h1, h2, h3, h4, h5, h6 {
     -webkit-text-fill-color: transparent !important;
     display: inline-block;
     margin: 0 !important;
+    line-height: 1.15 !important;
 }
 
 .hero-subtitle {
     color: var(--text-secondary) !important;
-    font-size: 1.05rem !important;
+    font-size: 1rem !important;
     font-weight: 500 !important;
     margin-top: 0.25rem !important;
-    margin-bottom: 1.25rem !important;
+    margin-bottom: 1rem !important;
 }
 
-/* --- Live Status Badges & Pills --- */
+/* --- Authentication Page --- */
+.auth-hero {
+    text-align: center;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.auth-logo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00F2FE 0%, #3B82F6 100%);
+    box-shadow: 0 0 28px rgba(0, 242, 254, 0.4);
+    font-size: 2.2rem;
+    margin-bottom: 0.85rem;
+}
+
+.auth-feature-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 0.75rem;
+}
+
+.auth-feature-pill {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.auth-card-header {
+    text-align: center;
+    margin-bottom: 1.1rem;
+}
+
+.auth-card-header h3 {
+    margin: 0 0 0.3rem 0 !important;
+    font-size: 1.35rem !important;
+}
+
+.auth-card-header p {
+    margin: 0 !important;
+    color: var(--text-secondary) !important;
+    font-size: 0.88rem !important;
+}
+
+/* --- Tabs --- */
+[data-baseweb="tab-list"] {
+    background: rgba(15, 23, 42, 0.75) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 4px !important;
+    gap: 6px !important;
+    margin-bottom: 0.85rem !important;
+}
+
+[data-baseweb="tab"] {
+    flex: 1 !important;
+    justify-content: center !important;
+    border-radius: 10px !important;
+    color: var(--text-secondary) !important;
+    font-family: var(--font-heading) !important;
+    font-weight: 700 !important;
+    padding: 0.55rem 1rem !important;
+}
+
+[data-baseweb="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, rgba(0, 242, 254, 0.18), rgba(59, 130, 246, 0.22)) !important;
+    color: var(--primary-cyan) !important;
+    border: 1px solid rgba(0, 242, 254, 0.35) !important;
+}
+
+[data-baseweb="tab-highlight"] {
+    display: none !important;
+}
+
+/* --- Status Pills --- */
 .status-pill {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 6px 14px;
     border-radius: 50px;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    background: rgba(15, 23, 42, 0.8);
+    background: rgba(15, 23, 42, 0.85);
     border: 1px solid var(--border-subtle);
     backdrop-filter: blur(8px);
 }
 
 .status-pill-success {
-    background: rgba(16, 185, 129, 0.12) !important;
-    border-color: rgba(16, 185, 129, 0.4) !important;
+    background: rgba(16, 185, 129, 0.14) !important;
+    border-color: rgba(16, 185, 129, 0.45) !important;
     color: #34D399 !important;
     box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
 }
 
 .status-pill-warning {
-    background: rgba(245, 158, 11, 0.12) !important;
-    border-color: rgba(245, 158, 11, 0.4) !important;
+    background: rgba(245, 158, 11, 0.14) !important;
+    border-color: rgba(245, 158, 11, 0.45) !important;
     color: #FBBF24 !important;
-    box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
 }
 
 .status-pill-error {
-    background: rgba(239, 68, 68, 0.12) !important;
-    border-color: rgba(239, 68, 68, 0.4) !important;
+    background: rgba(239, 68, 68, 0.14) !important;
+    border-color: rgba(239, 68, 68, 0.45) !important;
     color: #F87171 !important;
-    box-shadow: 0 0 15px rgba(239, 68, 68, 0.2);
 }
 
 .pulse-dot {
@@ -157,34 +233,44 @@ h1, h2, h3, h4, h5, h6 {
     100% { transform: scale(0.95); opacity: 0.7; }
 }
 
-/* --- Sidebar Styling --- */
+/* --- Sidebar --- */
 section[data-testid="stSidebar"] {
     background: var(--bg-sidebar) !important;
     border-right: 1px solid var(--border-subtle) !important;
-    backdrop-filter: blur(20px) !important;
 }
 
-section[data-testid="stSidebar"] .block-container {
-    padding-top: 1.5rem !important;
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
+    padding-top: 1.25rem !important;
 }
 
-section[data-testid="stSidebar"] h1 {
-    font-size: 1.6rem !important;
-    font-weight: 800 !important;
-    background: var(--gradient-hero) !important;
-    -webkit-background-clip: text !important;
-    background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
+.user-profile-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    margin-bottom: 10px;
 }
 
-/* --- Metrics Styling --- */
+.user-profile-name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--text-primary);
+}
+
+.user-profile-handle {
+    font-size: 0.8rem;
+    color: var(--primary-cyan);
+}
+
+/* --- Metrics & KPI Cards --- */
 [data-testid="stMetric"] {
     background: var(--bg-card) !important;
     border: 1px solid var(--border-subtle) !important;
     border-radius: var(--radius-md) !important;
-    padding: 1.1rem 1.25rem !important;
+    padding: 0.95rem 1.15rem !important;
     backdrop-filter: blur(12px) !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
     transition: var(--transition-fast) !important;
 }
 
@@ -192,12 +278,11 @@ section[data-testid="stSidebar"] h1 {
     background: var(--bg-card-hover) !important;
     border-color: var(--border-active) !important;
     transform: translateY(-2px);
-    box-shadow: 0 10px 28px var(--glow-cyan) !important;
 }
 
 [data-testid="stMetricLabel"] {
     color: var(--text-secondary) !important;
-    font-size: 0.8rem !important;
+    font-size: 0.76rem !important;
     font-weight: 700 !important;
     text-transform: uppercase !important;
     letter-spacing: 0.06em !important;
@@ -206,20 +291,47 @@ section[data-testid="stSidebar"] h1 {
 [data-testid="stMetricValue"] {
     color: var(--primary-cyan) !important;
     font-weight: 800 !important;
-    font-size: 1.75rem !important;
+    font-size: 1.55rem !important;
     font-family: var(--font-heading) !important;
-    letter-spacing: -0.02em !important;
-    text-shadow: 0 0 15px rgba(0, 242, 254, 0.35) !important;
 }
 
-/* --- Visual Progress Bar --- */
+.kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.2rem;
+    backdrop-filter: blur(12px);
+    transition: var(--transition-fast);
+}
+
+.kpi-card:hover {
+    border-color: var(--border-active);
+}
+
+.kpi-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.kpi-value {
+    font-family: var(--font-heading);
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--primary-cyan);
+}
+
+/* --- Progress Bar --- */
 .progress-bar-container {
     width: 100%;
     height: 10px;
     background: rgba(255, 255, 255, 0.08);
     border-radius: 20px;
     overflow: hidden;
-    margin: 8px 0 16px 0;
+    margin: 8px 0 14px 0;
 }
 
 .progress-bar-fill {
@@ -230,76 +342,56 @@ section[data-testid="stSidebar"] h1 {
     box-shadow: 0 0 12px var(--glow-cyan);
 }
 
-/* --- Form Cards & Glass Boxes --- */
+/* --- Forms --- */
 [data-testid="stForm"] {
     background: var(--bg-card) !important;
     border: 1px solid var(--border-subtle) !important;
     border-radius: var(--radius-lg) !important;
-    padding: 2.2rem !important;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    padding: 1.85rem !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
     backdrop-filter: blur(16px) !important;
-    transition: var(--transition-fast) !important;
 }
 
-[data-testid="stForm"]:hover {
-    border-color: var(--border-active) !important;
-    box-shadow: 0 20px 48px rgba(0, 242, 254, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
-}
-
-/* --- Buttons --- */
-.stButton > button, button[kind="primary"], button[kind="secondary"] {
+/* --- Primary Action Buttons (scoped so internal Streamlit controls stay intact) --- */
+div[data-testid="stButton"] > button,
+[data-testid="stFormSubmitButton"] > button {
     background: var(--gradient-hero) !important;
     color: #070A12 !important;
     font-weight: 800 !important;
-    font-size: 0.98rem !important;
+    font-size: 0.95rem !important;
     font-family: var(--font-heading) !important;
     border: none !important;
     border-radius: var(--radius-md) !important;
-    padding: 0.7rem 1.5rem !important;
+    padding: 0.65rem 1.25rem !important;
     transition: var(--transition-fast) !important;
-    box-shadow: 0 6px 20px var(--glow-cyan) !important;
-    cursor: pointer !important;
-    letter-spacing: 0.02em !important;
+    box-shadow: 0 6px 18px var(--glow-cyan) !important;
 }
 
-.stButton > button:hover {
-    transform: translateY(-2px) !important;
-    box-shadow: 0 10px 30px rgba(0, 242, 254, 0.5) !important;
-    filter: brightness(1.1) !important;
-}
-
-.stButton > button:active {
-    transform: translateY(0) !important;
-}
-
-/* Form submit button full width */
-[data-testid="stFormSubmitButton"] > button {
-    width: 100% !important;
-    margin-top: 1.2rem !important;
-    padding: 0.85rem 1.5rem !important;
+div[data-testid="stButton"] > button:hover,
+[data-testid="stFormSubmitButton"] > button:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 10px 26px rgba(0, 242, 254, 0.45) !important;
+    filter: brightness(1.06) !important;
 }
 
 /* --- Inputs & Selectboxes --- */
 .stTextInput input, .stNumberInput input, div[data-baseweb="select"] > div {
-    background-color: rgba(15, 23, 42, 0.85) !important;
+    background-color: rgba(15, 23, 42, 0.88) !important;
     border: 1px solid var(--border-subtle) !important;
     border-radius: var(--radius-sm) !important;
     color: var(--text-primary) !important;
-    font-size: 0.95rem !important;
-    transition: var(--transition-fast) !important;
+    font-size: 0.94rem !important;
 }
 
 .stTextInput input:focus, .stNumberInput input:focus, div[data-baseweb="select"] > div:focus-within {
     border-color: var(--primary-cyan) !important;
-    box-shadow: 0 0 16px var(--glow-cyan) !important;
-    outline: none !important;
+    box-shadow: 0 0 14px var(--glow-cyan) !important;
 }
 
-/* Input Labels */
 .stTextInput label, .stSelectbox label, .stNumberInput label {
     color: var(--text-secondary) !important;
     font-weight: 600 !important;
-    font-size: 0.88rem !important;
+    font-size: 0.86rem !important;
 }
 
 /* --- AI Coach Speech Box --- */
@@ -308,127 +400,188 @@ section[data-testid="stSidebar"] h1 {
     border: 1px solid var(--border-active);
     border-left: 4px solid var(--primary-cyan);
     border-radius: var(--radius-md);
-    padding: 1.25rem 1.5rem;
-    margin: 1rem 0;
+    padding: 1.1rem 1.35rem;
+    margin: 0.85rem 0 1.15rem 0;
     backdrop-filter: blur(12px);
-    box-shadow: 0 8px 30px var(--glow-cyan);
+    box-shadow: 0 8px 28px var(--glow-cyan);
     display: flex;
     align-items: center;
     gap: 14px;
 }
 
 .ai-coach-avatar {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     background: var(--gradient-hero);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.3rem;
-    box-shadow: 0 0 15px var(--glow-cyan);
+    font-size: 1.25rem;
     flex-shrink: 0;
 }
 
 .ai-coach-text {
-    font-size: 1.02rem;
+    font-size: 1rem;
     font-weight: 600;
     color: var(--text-primary);
     line-height: 1.4;
 }
 
-/* --- Pre-Workout Welcome Instructions Card --- */
+/* --- Welcome Card & Exercise Guide Grid --- */
 .welcome-card {
-    border: 2px dashed rgba(0, 242, 254, 0.25);
+    border: 1.5px dashed rgba(0, 242, 254, 0.3);
     background: var(--bg-card);
     border-radius: var(--radius-lg);
-    padding: 2.8rem 2rem;
+    padding: 2.25rem 1.75rem;
     text-align: center;
-    margin: 2rem 0;
+    margin: 1rem 0 1.5rem 0;
     backdrop-filter: blur(12px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-    transition: var(--transition-fast);
-}
-
-.welcome-card:hover {
-    border-color: var(--primary-cyan);
-    box-shadow: 0 16px 40px var(--glow-cyan);
 }
 
 .step-badges {
     display: flex;
     justify-content: center;
-    gap: 16px;
-    margin-top: 1.5rem;
+    gap: 12px;
+    margin-top: 1.2rem;
     flex-wrap: wrap;
 }
 
 .step-badge {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border-subtle);
-    padding: 8px 16px;
+    padding: 7px 14px;
     border-radius: 50px;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 600;
     color: var(--text-secondary);
 }
 
-/* --- History Table Styling --- */
+.exercise-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.1rem;
+    height: 100%;
+    transition: var(--transition-fast);
+}
+
+.exercise-card:hover {
+    border-color: var(--border-active);
+    background: var(--bg-card-hover);
+}
+
+.exercise-card-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--primary-cyan);
+    margin-bottom: 4px;
+}
+
+.exercise-card-desc {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* --- DataFrame / Table Styling --- */
+[data-testid="stDataFrame"],
 div[data-testid="stTable"] {
     background: var(--bg-card) !important;
     border-radius: var(--radius-md) !important;
     border: 1px solid var(--border-subtle) !important;
     overflow: hidden !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
 }
 
-table {
-    width: 100% !important;
-    border-collapse: collapse !important;
-    color: var(--text-primary) !important;
-}
-
-th {
-    background: rgba(15, 23, 42, 0.95) !important;
-    color: var(--primary-cyan) !important;
-    font-family: var(--font-heading) !important;
-    font-weight: 700 !important;
-    font-size: 0.88rem !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.05em !important;
-    padding: 12px 16px !important;
-    border-bottom: 1px solid var(--border-subtle) !important;
-}
-
-td {
-    padding: 12px 16px !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
-    font-size: 0.93rem !important;
-}
-
-tr:hover td {
-    background: rgba(0, 242, 254, 0.04) !important;
-}
-
-/* --- Dividers & Scrollbars --- */
 hr {
     border: none !important;
     height: 1px !important;
     background: linear-gradient(90deg, transparent, rgba(0, 242, 254, 0.25), transparent) !important;
-    margin: 1.75rem 0 !important;
+    margin: 1.5rem 0 !important;
 }
 
-::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+/* --- Weekly Full-Body Plan --- */
+.weekly-summary-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+    backdrop-filter: blur(12px);
 }
-::-webkit-scrollbar-track {
-    background: var(--bg-main);
+
+.weekly-day-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 0.75rem;
 }
-::-webkit-scrollbar-thumb {
-    background: rgba(0, 242, 254, 0.3);
-    border-radius: 4px;
+
+.day-chip {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    border: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-secondary);
 }
-::-webkit-scrollbar-thumb:hover {
-    background: var(--primary-cyan);
+
+.day-chip-done {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: #34D399;
+}
+
+.day-chip-today {
+    border-color: var(--primary-cyan);
+    color: var(--primary-cyan);
+    box-shadow: 0 0 12px rgba(0, 242, 254, 0.2);
+}
+
+.day-plan-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1.2rem;
+    margin-bottom: 0.75rem;
+}
+
+.day-plan-title {
+    font-family: var(--font-heading);
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.day-plan-focus {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+}
+
+.plan-exercise-row {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1.15rem;
+    margin-bottom: 0.6rem;
+}
+
+.plan-exercise-name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+.plan-exercise-meta {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
 }

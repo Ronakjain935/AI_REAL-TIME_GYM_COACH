@@ -59,12 +59,13 @@ def sync_metrics_update(context):
 
     if target_sets > 0 and reps_per_set > 0 and sets_completed > last_saved_sets:
         newly_completed = sets_completed - last_saved_sets
+        newly_saved_reps = newly_completed * reps_per_set
         now_ts = time.time()
         started_at = st.session_state.get("set_cycle_started_at", now_ts)
         time_taken = now_ts - started_at
-        user_id = st.session_state.get("user_id", 0)
+        user_id = st.session_state.get("user_id")
 
-        add_exercise(user_id, exercise, newly_completed * reps_per_set, newly_completed, time_taken)
+        add_exercise(user_id, exercise, newly_saved_reps, newly_completed, time_taken)
 
         if st.session_state.get("voice_pipeline"):
             result = st.session_state.voice_pipeline.process_event(
@@ -78,6 +79,7 @@ def sync_metrics_update(context):
 
         st.session_state.set_cycle_started_at = now_ts
         st.session_state.last_saved_sets_completed = sets_completed
+        st.session_state.last_saved_reps = st.session_state.get("last_saved_reps", 0) + newly_saved_reps
 
     if workout_completed and not st.session_state.get("last_notified_workout_complete", False):
         st.session_state.last_notified_workout_complete = True
