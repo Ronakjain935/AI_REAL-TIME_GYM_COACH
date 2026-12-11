@@ -62,7 +62,7 @@ class SquatDetector(BaseExercise):
                 self.reps += 1
 
         if self.stage == "down":
-            depth_status="GOOD DEPTH" if knee_angle <= self.DOWN_THRESHOLD else "TOO HIGH"
+            depth_status="GOOD DEPTH" if knee_angle <= self.DOWN_THRESHOLD else "RISING"
         elif self.stage == "up":
             depth_status="STANDING"
         else:
@@ -71,6 +71,6 @@ class SquatDetector(BaseExercise):
         return {
             "reps": self.reps,
             "knee_angle": int(knee_angle),
-            "back_angle": (back_angle),
+            "back_angle": int(back_angle),
             "depth_status": depth_status
         }

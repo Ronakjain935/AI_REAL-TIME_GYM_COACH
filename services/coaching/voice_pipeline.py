@@ -19,17 +19,17 @@ class VoicePipeline:
             if depth == "TOO HIGH":
                 return "The user's squat is not deep enough — knees are not bending sufficiently."
 
-            if isinstance(back_angle, (int, float)) and back_angle < 130:
+            if isinstance(back_angle, (int, float)) and back_angle < 55:
                 return "The user is leaning too far forward during the squat."
 
         elif exercise == "Push-ups":
             alignment = metrics.get("body_alignment", "")
             hip_status = metrics.get("hip_status", "")
             
-            if alignment == "Poor Form":
+            if alignment == "POOR ALIGNMENT":
                 return "The user's body is not straight during the push-up."
 
-            if hip_status == "SAGGING":
+            if hip_status == "HIPS SAGGING":
                 return "The user's hips are sagging down during the push-up."
 
             if hip_status == "PIKED UP":
@@ -49,10 +49,10 @@ class VoicePipeline:
             back_arch = metrics.get("back_arch_status", "")
             extension = metrics.get("extension_status", "")
             
-            if back_arch == "Excessive Arch":
+            if back_arch == "EXCESSIVE ARCH":
                 return "The user is arching their lower back excessively during the press."
 
-            if back_arch == "Slight Arch":
+            if back_arch == "SLIGHT ARCH":
                 return "Slight back arch detected — encourage the user to brace their core."
 
         elif exercise == "Lunges":
@@ -75,7 +75,7 @@ class VoicePipeline:
                 if not issue:
                     return None
                 
-                if now - self.last_spoken_at < 5:
+                if now - self.last_spoken_at < 7:
                     return None
                 
             text = self.llm.give_feedback(event, issue)

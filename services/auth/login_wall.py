@@ -30,25 +30,28 @@ def render_login_wall():
     if st.session_state.get("user_id") is not None:
         return True
 
-    st.markdown(
-        """
-        <div class="auth-hero">
-            <div class="auth-logo-badge">🏋️‍♂️</div>
-            <h1 class="hero-title">APNA AI GYM COACH</h1>
-            <p class="hero-subtitle">Real-time Computer Vision Pose Analysis &amp; Proactive Voice Coaching</p>
-            <div class="auth-feature-row">
-                <span class="auth-feature-pill">🎥 Live WebRTC Tracking</span>
-                <span class="auth-feature-pill">📐 Form &amp; Depth Cues</span>
-                <span class="auth-feature-pill">🗣️ AI Voice Feedback</span>
-                <span class="auth-feature-pill">📊 Progress Analytics</span>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    st.markdown("<div style='height: 1.5rem;'></div>", unsafe_allow_html=True)
+    left_col, right_col = st.columns([1.05, 1], gap="large", vertical_alignment="center")
 
-    _, center_col, _ = st.columns([1, 1.5, 1])
-    with center_col:
+    with left_col:
+        st.markdown(
+            """
+<div class="auth-brand-panel">
+<h1 class="hero-title">Apna AI Coach</h1>
+<p class="hero-subtitle">Squat, press, curl, lunge and push up in front of your camera. Every rep is counted and your form is checked as you move.</p>
+<svg viewBox="0 0 320 260" role="img" aria-label="Pose tracking of a squat">
+<path d="M40 236H290" stroke="#454c57" stroke-width="3"/>
+<g stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"><path d="M168 66L122 150L204 164L180 232H212"/><path d="M168 66L214 100L262 92"/></g>
+<circle cx="184" cy="38" r="19" fill="#fff"/>
+<g fill="#f2b705"><circle cx="168" cy="66" r="8"/><circle cx="122" cy="150" r="8"/><circle cx="204" cy="164" r="8"/><circle cx="180" cy="232" r="8"/></g>
+<path d="M174 159A30 30 0 0 0 196 193" stroke="#f2b705" stroke-width="3" fill="none"/>
+<text x="128" y="196" fill="#f2b705" font-size="20">84°</text></svg>
+</div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    with right_col:
         pending_legacy = st.session_state.get("pending_legacy_user")
 
         if pending_legacy:
@@ -56,7 +59,7 @@ def render_login_wall():
                 f"""
                 <div class="auth-card-header">
                     <h3>Secure Legacy Account</h3>
-                    <p>Set a password for <strong>@{pending_legacy['username']}</strong> to keep your existing workout history protected.</p>
+                    <p>Set a password for <strong>@{pending_legacy['username']}</strong> to protect your existing workout history.</p>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -73,7 +76,7 @@ def render_login_wall():
                     placeholder="Re-enter password",
                 )
                 c1, c2 = st.columns(2)
-                save_btn = c1.form_submit_button("Save & Sign In 🔐", width="stretch")
+                save_btn = c1.form_submit_button("Save & Sign In ", width="stretch")
                 cancel_btn = c2.form_submit_button("Back", width="stretch")
 
                 if cancel_btn:
@@ -98,15 +101,15 @@ def render_login_wall():
                 st.markdown(
                     """
                     <div class="auth-card-header">
-                        <h3>Welcome Back, Athlete</h3>
-                        <p>Sign in with your username and password to resume training.</p>
+                        <h3>Sign in</h3>
+                        <p>Pick up where you left off.</p>
                     </div>
                     """,
                     unsafe_allow_html=True,
                 )
-                username = st.text_input("Username", placeholder="e.g. ronakjain", key="signin_username")
+                username = st.text_input("Username", placeholder="Your username", key="signin_username")
                 password = st.text_input("Password", type="password", placeholder="Enter your password", key="signin_password")
-                submit_signin = st.form_submit_button("Sign In & Train ⚡", width="stretch")
+                submit_signin = st.form_submit_button("Sign In & Train ", width="stretch")
 
                 if submit_signin:
                     status, user, msg = authenticate_user(username, password)
@@ -127,8 +130,8 @@ def render_login_wall():
                 st.markdown(
                     """
                     <div class="auth-card-header">
-                        <h3>Create Athlete Profile</h3>
-                        <p>Track your reps, sets, form metrics, and workout streaks in SQLite.</p>
+                        <h3>Create your account</h3>
+                        <p>Your workouts and weekly progress are saved.</p>
                     </div>
                     """,
                     unsafe_allow_html=True,
@@ -137,7 +140,7 @@ def render_login_wall():
                 new_username = st.text_input("Username", placeholder="e.g. ronak_fit (min 3 chars, no spaces)", key="signup_username")
                 new_password = st.text_input("Password", type="password", placeholder="At least 6 characters", key="signup_password")
                 confirm_password = st.text_input("Confirm Password", type="password", placeholder="Re-enter password", key="signup_confirm")
-                submit_signup = st.form_submit_button("Create Account 🚀", width="stretch")
+                submit_signup = st.form_submit_button("Create Account ", width="stretch")
 
                 if submit_signup:
                     if new_password != confirm_password:

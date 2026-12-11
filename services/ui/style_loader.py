@@ -58,8 +58,8 @@ def inject_webrtc_styles():
                         .MuiButton-root,
                         .MuiButton-contained,
                         .MuiButton-text {{
-                            border-radius: 0 !important;
-                            font-family: 'AdobeClean', sans-serif !important;
+                            border-radius: 4px !important;
+                            font-family: sans-serif !important;
                             letter-spacing: 0.05em !important;
                         }}
                     `;

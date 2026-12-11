@@ -164,7 +164,7 @@ class VideoProcessorClass(VideoProcessorBase):
                         img,
                         (int(p1.x * w), int(p1.y * h)),
                         (int(p2.x * w), int(p2.y * h)),
-                        (254, 242, 0),
+                        (5, 183, 242),
                         3
                     )
 
@@ -181,16 +181,16 @@ class VideoProcessorClass(VideoProcessorBase):
 
     def _draw_no_pose_warnings(self, img):
         h, w = img.shape[:2]
-        cv2.rectangle(img, (20, 20), (w - 20, 90), (15, 23, 42), -1)
-        cv2.rectangle(img, (20, 20), (w - 20, 90), (239, 68, 68), 2)
-        cv2.putText(img, "NO POSE DETECTED", (40, 52), cv2.FONT_HERSHEY_SIMPLEX, 0.85, (239, 68, 68), 2, cv2.LINE_AA)
+        cv2.rectangle(img, (20, 20), (w - 20, 90), (29, 24, 21), -1)
+        cv2.rectangle(img, (20, 20), (w - 20, 90), (27, 39, 196), 2)
+        cv2.putText(img, "NO POSE DETECTED", (40, 52), cv2.FONT_HERSHEY_SIMPLEX, 0.85, (27, 39, 196), 2, cv2.LINE_AA)
         cv2.putText(img, "PLEASE STEP INTO THE CAMERA FRAME", (40, 78), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (200, 200, 200), 1, cv2.LINE_AA)
 
     def _draw_black_screen_warnings(self, img):
         h, w = img.shape[:2]
-        cv2.rectangle(img, (20, 20), (w - 20, 90), (15, 23, 42), -1)
-        cv2.rectangle(img, (20, 20), (w - 20, 90), (245, 158, 11), 2)
-        cv2.putText(img, "CONNECTING TO CAMERA...", (40, 52), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (245, 158, 11), 2, cv2.LINE_AA)
+        cv2.rectangle(img, (20, 20), (w - 20, 90), (29, 24, 21), -1)
+        cv2.rectangle(img, (20, 20), (w - 20, 90), (5, 183, 242), 2)
+        cv2.putText(img, "CONNECTING TO CAMERA...", (40, 52), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (5, 183, 242), 2, cv2.LINE_AA)
         cv2.putText(img, "PLEASE ALLOW BROWSER CAMERA PERMISSION", (40, 78), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (200, 200, 200), 1, cv2.LINE_AA)
 
 
@@ -202,15 +202,15 @@ class VideoProcessorClass(VideoProcessorBase):
 
         # Top-Left REP HUD Card
         overlay = img.copy()
-        cv2.rectangle(overlay, (15, 15), (290, 95), (15, 23, 42), -1)
+        cv2.rectangle(overlay, (15, 15), (290, 95), (29, 24, 21), -1)
         cv2.addWeighted(overlay, 0.85, img, 0.15, 0, img)
-        cv2.rectangle(img, (15, 15), (290, 95), (254, 242, 0), 2)
+        cv2.rectangle(img, (15, 15), (290, 95), (5, 183, 242), 2)
 
-        cv2.putText(img, f"REPS: {reps}", (30, 50), cv2.FONT_HERSHEY_SIMPLEX, 0.95, (254, 242, 0), 2, cv2.LINE_AA)
+        cv2.putText(img, f"REPS: {reps}", (30, 50), cv2.FONT_HERSHEY_SIMPLEX, 0.95, (5, 183, 242), 2, cv2.LINE_AA)
         cv2.putText(img, f"STAGE: {str(stage).upper()}", (30, 80), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (255, 255, 255), 2, cv2.LINE_AA)
 
         # Top-Right LIVE AI SENSOR Badge
-        cv2.rectangle(img, (w - 180, 15), (w - 15, 50), (15, 23, 42), -1)
+        cv2.rectangle(img, (w - 180, 15), (w - 15, 50), (29, 24, 21), -1)
         cv2.rectangle(img, (w - 180, 15), (w - 15, 50), (16, 185, 129), 1)
         cv2.circle(img, (w - 165, 32), 5, (16, 185, 129), -1)
         cv2.putText(img, "AI SENSOR LIVE", (w - 150, 37), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (240, 240, 240), 1, cv2.LINE_AA)
@@ -241,20 +241,20 @@ class VideoProcessorClass(VideoProcessorBase):
             is_error = val in ("OFF BALANCE", "UNBALANCED")
 
         if status_text:
-            color = (239, 68, 68) if is_error else (16, 185, 129)
-            border_color = (239, 68, 68) if is_error else (254, 242, 0)
+            color = (27, 39, 196) if is_error else (16, 185, 129)
+            border_color = (27, 39, 196) if is_error else (5, 183, 242)
             
             overlay_b = img.copy()
-            cv2.rectangle(overlay_b, (15, h - 65), (340, h - 15), (15, 23, 42), -1)
+            cv2.rectangle(overlay_b, (15, h - 65), (340, h - 15), (29, 24, 21), -1)
             cv2.addWeighted(overlay_b, 0.85, img, 0.15, 0, img)
             cv2.rectangle(img, (15, h - 65), (340, h - 15), border_color, 2)
             cv2.putText(img, status_text, (30, h - 32), cv2.FONT_HERSHEY_SIMPLEX, 0.7, color, 2, cv2.LINE_AA)
 
     def _draw_init_error(self, img, err):
         h, w = img.shape[:2]
-        cv2.rectangle(img, (20, 20), (w - 20, 90), (15, 23, 42), -1)
-        cv2.rectangle(img, (20, 20), (w - 20, 90), (239, 68, 68), 2)
-        cv2.putText(img, "AI MODEL FAILED TO LOAD", (40, 52), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (239, 68, 68), 2, cv2.LINE_AA)
+        cv2.rectangle(img, (20, 20), (w - 20, 90), (29, 24, 21), -1)
+        cv2.rectangle(img, (20, 20), (w - 20, 90), (27, 39, 196), 2)
+        cv2.putText(img, "AI MODEL FAILED TO LOAD", (40, 52), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (27, 39, 196), 2, cv2.LINE_AA)
         cv2.putText(img, f"REBOOT APP IN CLOUD: {str(err)[:40]}", (40, 78), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (200, 200, 200), 1, cv2.LINE_AA)
 
     def recv(self, frame):
