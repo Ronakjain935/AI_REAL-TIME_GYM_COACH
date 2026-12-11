@@ -6,10 +6,9 @@
 
 :root {
     --bg-main: #070A12;
-    --bg-card: rgba(15, 23, 42, 0.76);
-    --bg-card-hover: rgba(30, 41, 59, 0.88);
-    --bg-sidebar: rgba(11, 15, 25, 0.96);
-    --bg-glass: rgba(255, 255, 255, 0.03);
+    --bg-card: rgba(15, 23, 42, 0.78);
+    --bg-card-hover: rgba(30, 41, 59, 0.9);
+    --bg-sidebar: rgba(11, 15, 25, 0.97);
 
     --primary-cyan: #00F2FE;
     --primary-blue: #3B82F6;
@@ -19,10 +18,8 @@
     --accent-purple: #8B5CF6;
 
     --gradient-hero: linear-gradient(135deg, #00F2FE 0%, #3B82F6 50%, #8B5CF6 100%);
-    --gradient-card: linear-gradient(135deg, rgba(0, 242, 254, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
 
     --glow-cyan: rgba(0, 242, 254, 0.25);
-    --glow-emerald: rgba(16, 185, 129, 0.3);
 
     --text-primary: #F8FAFC;
     --text-secondary: #94A3B8;
@@ -41,7 +38,10 @@
 }
 
 /* --- Global Background & Typography --- */
-html, body, [data-testid="stAppViewContainer"] {
+html,
+body,
+[data-testid="stApp"],
+[data-testid="stAppViewContainer"] {
     font-family: var(--font-body) !important;
     background-color: var(--bg-main) !important;
     background-image:
@@ -69,9 +69,9 @@ header[data-testid="stHeader"] {
 /* --- Main Container --- */
 [data-testid="stMainBlockContainer"],
 .main .block-container {
-    max-width: 1240px !important;
-    padding-top: 1.5rem !important;
-    padding-bottom: 3.5rem !important;
+    max-width: 1280px !important;
+    padding-top: 1.25rem !important;
+    padding-bottom: 3rem !important;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -81,7 +81,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero-title {
-    font-size: 2.35rem !important;
+    font-size: 2.25rem !important;
     font-weight: 900 !important;
     background: var(--gradient-hero) !important;
     -webkit-background-clip: text !important;
@@ -94,74 +94,101 @@ h1, h2, h3, h4, h5, h6 {
 
 .hero-subtitle {
     color: var(--text-secondary) !important;
-    font-size: 1rem !important;
+    font-size: 0.96rem !important;
     font-weight: 500 !important;
     margin-top: 0.25rem !important;
-    margin-bottom: 1rem !important;
+    margin-bottom: 0.25rem !important;
+}
+
+/* --- Bordered Streamlit Containers (Day & Studio Cards) --- */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 0.35rem !important;
+    backdrop-filter: blur(12px) !important;
+    transition: var(--transition-fast) !important;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    border-color: rgba(0, 242, 254, 0.28) !important;
 }
 
 /* --- Authentication Page --- */
-.auth-hero {
-    text-align: center;
-    margin-top: 1rem;
-    margin-bottom: 1.5rem;
+.auth-brand-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 2rem 1.75rem;
+    backdrop-filter: blur(14px);
 }
 
 .auth-logo-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 68px;
-    height: 68px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     background: linear-gradient(135deg, #00F2FE 0%, #3B82F6 100%);
-    box-shadow: 0 0 28px rgba(0, 242, 254, 0.4);
-    font-size: 2.2rem;
-    margin-bottom: 0.85rem;
+    box-shadow: 0 0 24px rgba(0, 242, 254, 0.4);
+    font-size: 1.9rem;
+    margin-bottom: 0.9rem;
 }
 
-.auth-feature-row {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
+.auth-feature-grid {
+    display: grid;
+    grid-template-columns: 1fr;
     gap: 10px;
-    margin-top: 0.75rem;
+    margin-top: 1.25rem;
 }
 
-.auth-feature-pill {
-    background: rgba(15, 23, 42, 0.85);
+.auth-feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border-subtle);
-    border-radius: 999px;
-    padding: 5px 12px;
+    border-radius: var(--radius-md);
+    padding: 0.75rem 0.9rem;
+    font-size: 0.88rem;
+}
+
+.auth-feature-icon {
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+
+.auth-feature-sub {
     font-size: 0.78rem;
-    font-weight: 600;
     color: var(--text-secondary);
+    margin-top: 2px;
 }
 
 .auth-card-header {
     text-align: center;
-    margin-bottom: 1.1rem;
+    margin-bottom: 1rem;
 }
 
 .auth-card-header h3 {
-    margin: 0 0 0.3rem 0 !important;
-    font-size: 1.35rem !important;
+    margin: 0 0 0.25rem 0 !important;
+    font-size: 1.3rem !important;
 }
 
 .auth-card-header p {
     margin: 0 !important;
     color: var(--text-secondary) !important;
-    font-size: 0.88rem !important;
+    font-size: 0.86rem !important;
 }
 
 /* --- Tabs --- */
 [data-baseweb="tab-list"] {
-    background: rgba(15, 23, 42, 0.75) !important;
+    background: rgba(15, 23, 42, 0.8) !important;
     border: 1px solid var(--border-subtle) !important;
     border-radius: var(--radius-md) !important;
     padding: 4px !important;
     gap: 6px !important;
-    margin-bottom: 0.85rem !important;
+    margin-bottom: 1rem !important;
 }
 
 [data-baseweb="tab"] {
@@ -188,23 +215,22 @@ h1, h2, h3, h4, h5, h6 {
 .status-pill {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
+    gap: 7px;
+    padding: 5px 12px;
     border-radius: 50px;
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     background: rgba(15, 23, 42, 0.85);
     border: 1px solid var(--border-subtle);
-    backdrop-filter: blur(8px);
+    color: var(--text-secondary);
 }
 
 .status-pill-success {
     background: rgba(16, 185, 129, 0.14) !important;
     border-color: rgba(16, 185, 129, 0.45) !important;
     color: #34D399 !important;
-    box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
 }
 
 .status-pill-warning {
@@ -240,7 +266,7 @@ section[data-testid="stSidebar"] {
 }
 
 section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
-    padding-top: 1.25rem !important;
+    padding-top: 1.2rem !important;
 }
 
 .user-profile-card {
@@ -268,21 +294,13 @@ section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
     background: var(--bg-card) !important;
     border: 1px solid var(--border-subtle) !important;
     border-radius: var(--radius-md) !important;
-    padding: 0.95rem 1.15rem !important;
+    padding: 0.9rem 1.05rem !important;
     backdrop-filter: blur(12px) !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
-    transition: var(--transition-fast) !important;
-}
-
-[data-testid="stMetric"]:hover {
-    background: var(--bg-card-hover) !important;
-    border-color: var(--border-active) !important;
-    transform: translateY(-2px);
 }
 
 [data-testid="stMetricLabel"] {
     color: var(--text-secondary) !important;
-    font-size: 0.76rem !important;
+    font-size: 0.75rem !important;
     font-weight: 700 !important;
     text-transform: uppercase !important;
     letter-spacing: 0.06em !important;
@@ -291,7 +309,7 @@ section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
 [data-testid="stMetricValue"] {
     color: var(--primary-cyan) !important;
     font-weight: 800 !important;
-    font-size: 1.55rem !important;
+    font-size: 1.5rem !important;
     font-family: var(--font-heading) !important;
 }
 
@@ -299,7 +317,7 @@ section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
-    padding: 1rem 1.2rem;
+    padding: 0.9rem 1.15rem;
     backdrop-filter: blur(12px);
     transition: var(--transition-fast);
 }
@@ -309,17 +327,17 @@ section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
 }
 
 .kpi-label {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--text-secondary);
-    margin-bottom: 4px;
+    margin-bottom: 3px;
 }
 
 .kpi-value {
     font-family: var(--font-heading);
-    font-size: 1.65rem;
+    font-size: 1.55rem;
     font-weight: 800;
     color: var(--primary-cyan);
 }
@@ -331,7 +349,7 @@ section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
     background: rgba(255, 255, 255, 0.08);
     border-radius: 20px;
     overflow: hidden;
-    margin: 8px 0 14px 0;
+    margin: 8px 0 12px 0;
 }
 
 .progress-bar-fill {
@@ -347,7 +365,7 @@ section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
     background: var(--bg-card) !important;
     border: 1px solid var(--border-subtle) !important;
     border-radius: var(--radius-lg) !important;
-    padding: 1.85rem !important;
+    padding: 1.6rem !important;
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
     backdrop-filter: blur(16px) !important;
 }
@@ -358,19 +376,19 @@ div[data-testid="stButton"] > button,
     background: var(--gradient-hero) !important;
     color: #070A12 !important;
     font-weight: 800 !important;
-    font-size: 0.95rem !important;
+    font-size: 0.9rem !important;
     font-family: var(--font-heading) !important;
     border: none !important;
-    border-radius: var(--radius-md) !important;
-    padding: 0.65rem 1.25rem !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 0.55rem 1rem !important;
     transition: var(--transition-fast) !important;
-    box-shadow: 0 6px 18px var(--glow-cyan) !important;
+    box-shadow: 0 4px 14px var(--glow-cyan) !important;
 }
 
 div[data-testid="stButton"] > button:hover,
 [data-testid="stFormSubmitButton"] > button:hover {
     transform: translateY(-1px) !important;
-    box-shadow: 0 10px 26px rgba(0, 242, 254, 0.45) !important;
+    box-shadow: 0 8px 22px rgba(0, 242, 254, 0.45) !important;
     filter: brightness(1.06) !important;
 }
 
@@ -391,7 +409,7 @@ div[data-testid="stButton"] > button:hover,
 .stTextInput label, .stSelectbox label, .stNumberInput label {
     color: var(--text-secondary) !important;
     font-weight: 600 !important;
-    font-size: 0.86rem !important;
+    font-size: 0.84rem !important;
 }
 
 /* --- AI Coach Speech Box --- */
@@ -400,81 +418,46 @@ div[data-testid="stButton"] > button:hover,
     border: 1px solid var(--border-active);
     border-left: 4px solid var(--primary-cyan);
     border-radius: var(--radius-md);
-    padding: 1.1rem 1.35rem;
-    margin: 0.85rem 0 1.15rem 0;
+    padding: 0.95rem 1.25rem;
+    margin: 0.65rem 0 1rem 0;
     backdrop-filter: blur(12px);
-    box-shadow: 0 8px 28px var(--glow-cyan);
     display: flex;
     align-items: center;
     gap: 14px;
 }
 
 .ai-coach-avatar {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     background: var(--gradient-hero);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     flex-shrink: 0;
 }
 
 .ai-coach-text {
-    font-size: 1rem;
+    font-size: 0.96rem;
     font-weight: 600;
     color: var(--text-primary);
     line-height: 1.4;
 }
 
-/* --- Welcome Card & Exercise Guide Grid --- */
-.welcome-card {
-    border: 1.5px dashed rgba(0, 242, 254, 0.3);
-    background: var(--bg-card);
-    border-radius: var(--radius-lg);
-    padding: 2.25rem 1.75rem;
-    text-align: center;
-    margin: 1rem 0 1.5rem 0;
-    backdrop-filter: blur(12px);
-}
-
-.step-badges {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 1.2rem;
-    flex-wrap: wrap;
-}
-
-.step-badge {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--border-subtle);
-    padding: 7px 14px;
-    border-radius: 50px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-}
-
-.exercise-card {
+/* --- Studio & Exercise Cards --- */
+.section-banner {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
-    padding: 1rem 1.1rem;
-    height: 100%;
-    transition: var(--transition-fast);
-}
-
-.exercise-card:hover {
-    border-color: var(--border-active);
-    background: var(--bg-card-hover);
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.9rem;
 }
 
 .exercise-card-title {
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 0.98rem;
+    font-size: 1rem;
     color: var(--primary-cyan);
     margin-bottom: 4px;
 }
@@ -482,23 +465,16 @@ div[data-testid="stButton"] > button:hover,
 .exercise-card-desc {
     font-size: 0.82rem;
     color: var(--text-secondary);
-    line-height: 1.4;
+    line-height: 1.45;
+    min-height: 2.5rem;
 }
 
-/* --- DataFrame / Table Styling --- */
-[data-testid="stDataFrame"],
-div[data-testid="stTable"] {
-    background: var(--bg-card) !important;
-    border-radius: var(--radius-md) !important;
-    border: 1px solid var(--border-subtle) !important;
-    overflow: hidden !important;
-}
-
-hr {
-    border: none !important;
-    height: 1px !important;
-    background: linear-gradient(90deg, transparent, rgba(0, 242, 254, 0.25), transparent) !important;
-    margin: 1.5rem 0 !important;
+.tips-list {
+    margin: 0.5rem 0 0 0;
+    padding-left: 1.1rem;
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    line-height: 1.65;
 }
 
 /* --- Weekly Full-Body Plan --- */
@@ -506,7 +482,7 @@ hr {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
-    padding: 1.2rem 1.4rem;
+    padding: 1.1rem 1.35rem;
     margin-bottom: 1rem;
     backdrop-filter: blur(12px);
 }
@@ -515,13 +491,13 @@ hr {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 0.75rem;
+    margin-top: 0.7rem;
 }
 
 .day-chip {
-    padding: 5px 11px;
+    padding: 4px 10px;
     border-radius: 999px;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 700;
     border: 1px solid var(--border-subtle);
     background: rgba(255, 255, 255, 0.03);
@@ -537,51 +513,55 @@ hr {
 .day-chip-today {
     border-color: var(--primary-cyan);
     color: var(--primary-cyan);
-    box-shadow: 0 0 12px rgba(0, 242, 254, 0.2);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
 }
 
-.day-plan-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 0.95rem 1.2rem;
-    margin-bottom: 0.75rem;
-}
-
-.day-plan-title {
+.day-card-title {
     font-family: var(--font-heading);
-    font-size: 1.12rem;
+    font-size: 1.08rem;
     font-weight: 800;
     color: var(--text-primary);
 }
 
-.day-plan-focus {
-    font-size: 0.86rem;
+.day-card-focus {
+    font-size: 0.82rem;
     color: var(--text-secondary);
+    margin-bottom: 0.55rem;
 }
 
-.plan-exercise-row {
-    background: rgba(15, 23, 42, 0.72);
+.plan-exercise-mini {
+    background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 0.95rem 1.15rem;
-    margin-bottom: 0.6rem;
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 0.45rem;
 }
 
 .plan-exercise-name {
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 1rem;
+    font-size: 0.92rem;
     color: var(--text-primary);
 }
 
 .plan-exercise-meta {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     color: var(--text-secondary);
     margin-top: 2px;
+}
+
+/* --- DataFrame / Table Styling --- */
+[data-testid="stDataFrame"],
+div[data-testid="stTable"] {
+    background: var(--bg-card) !important;
+    border-radius: var(--radius-md) !important;
+    border: 1px solid var(--border-subtle) !important;
+    overflow: hidden !important;
+}
+
+hr {
+    border: none !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, transparent, rgba(0, 242, 254, 0.25), transparent) !important;
+    margin: 1.25rem 0 !important;
 }

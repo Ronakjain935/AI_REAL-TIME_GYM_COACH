@@ -30,25 +30,54 @@ def render_login_wall():
     if st.session_state.get("user_id") is not None:
         return True
 
-    st.markdown(
-        """
-        <div class="auth-hero">
-            <div class="auth-logo-badge">🏋️‍♂️</div>
-            <h1 class="hero-title">APNA AI GYM COACH</h1>
-            <p class="hero-subtitle">Real-time Computer Vision Pose Analysis &amp; Proactive Voice Coaching</p>
-            <div class="auth-feature-row">
-                <span class="auth-feature-pill">🎥 Live WebRTC Tracking</span>
-                <span class="auth-feature-pill">📐 Form &amp; Depth Cues</span>
-                <span class="auth-feature-pill">🗣️ AI Voice Feedback</span>
-                <span class="auth-feature-pill">📊 Progress Analytics</span>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    st.markdown("<div style='height: 1.5rem;'></div>", unsafe_allow_html=True)
+    left_col, right_col = st.columns([1.05, 1], gap="large", vertical_alignment="center")
 
-    _, center_col, _ = st.columns([1, 1.5, 1])
-    with center_col:
+    with left_col:
+        st.markdown(
+            """
+            <div class="auth-brand-panel">
+                <div class="auth-logo-badge">🏋️‍♂️</div>
+                <h1 class="hero-title">APNA AI GYM COACH</h1>
+                <p class="hero-subtitle">
+                    Real-time Computer Vision Pose Analysis &amp; Proactive AI Voice Coaching
+                </p>
+                <div class="auth-feature-grid">
+                    <div class="auth-feature-item">
+                        <span class="auth-feature-icon">🎥</span>
+                        <div>
+                            <strong>Live Pose Tracking</strong>
+                            <div class="auth-feature-sub">Low-latency WebRTC + MediaPipe skeleton overlay</div>
+                        </div>
+                    </div>
+                    <div class="auth-feature-item">
+                        <span class="auth-feature-icon">📐</span>
+                        <div>
+                            <strong>Biomechanical Form Cues</strong>
+                            <div class="auth-feature-sub">Real-time joint angles, depth &amp; posture checks</div>
+                        </div>
+                    </div>
+                    <div class="auth-feature-item">
+                        <span class="auth-feature-icon">📅</span>
+                        <div>
+                            <strong>Week-Wise Full-Body Plan</strong>
+                            <div class="auth-feature-sub">7-day schedule covering all 5 core exercises</div>
+                        </div>
+                    </div>
+                    <div class="auth-feature-item">
+                        <span class="auth-feature-icon">📊</span>
+                        <div>
+                            <strong>SQLite Progress Tracking</strong>
+                            <div class="auth-feature-sub">Per-user reps, sets, duration &amp; analytics</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    with right_col:
         pending_legacy = st.session_state.get("pending_legacy_user")
 
         if pending_legacy:
@@ -56,7 +85,7 @@ def render_login_wall():
                 f"""
                 <div class="auth-card-header">
                     <h3>Secure Legacy Account</h3>
-                    <p>Set a password for <strong>@{pending_legacy['username']}</strong> to keep your existing workout history protected.</p>
+                    <p>Set a password for <strong>@{pending_legacy['username']}</strong> to protect your existing workout history.</p>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -99,7 +128,7 @@ def render_login_wall():
                     """
                     <div class="auth-card-header">
                         <h3>Welcome Back, Athlete</h3>
-                        <p>Sign in with your username and password to resume training.</p>
+                        <p>Sign in with your username and password to open your dashboard.</p>
                     </div>
                     """,
                     unsafe_allow_html=True,
@@ -128,7 +157,7 @@ def render_login_wall():
                     """
                     <div class="auth-card-header">
                         <h3>Create Athlete Profile</h3>
-                        <p>Track your reps, sets, form metrics, and workout streaks in SQLite.</p>
+                        <p>Save your workouts, weekly streaks, and analytics in SQLite.</p>
                     </div>
                     """,
                     unsafe_allow_html=True,

@@ -43,11 +43,11 @@ from services.ui.style_loader import inject_local_font, inject_webrtc_styles, lo
 from services.vision.exercise_video_processor import VideoProcessorClass
 
 _EXERCISE_GUIDE = [
-    ("🏋️ Squats", "Tracks knee angle, squat depth (GOOD DEPTH vs TOO HIGH), and back posture."),
-    ("🧘 Push-Ups", "Monitors elbow flexion, body alignment, and hip sag / pike form cues."),
-    ("💪 Biceps Curls", "Measures elbow curl range, shoulder drift, and torso swing control."),
-    ("🏋️ Shoulder Press", "Checks overhead arm extension and lower-back arch stability."),
-    ("🦵 Lunges", "Evaluates front knee flexion, torso uprightness, and balance."),
+    ("🏋️ Squats", "Squats", 3, 12, "Tracks knee angle, squat depth (GOOD DEPTH vs TOO HIGH), and back posture."),
+    ("🧘 Push-Ups", "Push-ups", 3, 10, "Monitors elbow flexion, body alignment, and hip sag / pike form cues."),
+    ("💪 Biceps Curls", "Biceps Curls (Dumbbell)", 3, 12, "Measures elbow curl range, shoulder drift, and torso swing control."),
+    ("🏋️ Shoulder Press", "Shoulder Press", 3, 10, "Checks overhead arm extension and lower-back arch stability."),
+    ("🦵 Lunges", "Lunges", 3, 10, "Evaluates front knee flexion, torso uprightness, and balance."),
 ]
 
 
@@ -80,64 +80,6 @@ def _format_duration(seconds: int) -> str:
     return f"{secs}s"
 
 
-@st.fragment(run_every="1s")
-def live_metrics_hud(context):
-    if context and hasattr(context, "state") and context.state.playing:
-        sync_metrics_update(context)
-
-    exercise = st.session_state.get("exercise_type", "Squats")
-    total_reps = st.session_state.get("reps", 0)
-    current_set_reps = st.session_state.get("current_set_reps", 0)
-    reps_per_set = st.session_state.get("reps_per_set", 10)
-    sets_completed = st.session_state.get("sets_completed", 0)
-    target_sets = st.session_state.get("target_sets", 3)
-
-    pct_completed = min(1.0, sets_completed / target_sets) if target_sets > 0 else 0.0
-
-    st.markdown("#### Live Workout Progress")
-    st.markdown(
-        f"""
-        <div class="progress-bar-container">
-            <div class="progress-bar-fill" style="width: {int(pct_completed * 100)}%;"></div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Total Reps", f"{total_reps}")
-    c2.metric("Set Reps", f"{current_set_reps} / {reps_per_set}")
-    c3.metric("Sets Done", f"{sets_completed} / {target_sets}")
-
-    st.markdown("#### Live Form Cues")
-    if exercise == "Squats":
-        f1, f2 = st.columns(2)
-        f1.metric("Knee Angle", f"{st.session_state.get('knee_angle', 0)}°")
-        f2.metric("Back Angle", f"{st.session_state.get('back_angle', 0)}°")
-        _status_pill("Depth", st.session_state.get("depth_status", "N/A"))
-
-    elif exercise == "Push-ups":
-        st.metric("Elbow Angle", f"{st.session_state.get('elbow_angle', 0)}°")
-        _status_pill("Alignment", st.session_state.get("body_alignment", "N/A"))
-        _status_pill("Hip Position", st.session_state.get("hip_status", "N/A"))
-
-    elif "Biceps" in str(exercise):
-        st.metric("Elbow Angle", f"{st.session_state.get('elbow_angle', 0)}°")
-        _status_pill("Shoulder", st.session_state.get("shoulder_status", "N/A"))
-        _status_pill("Swing", st.session_state.get("swing_status", "N/A"))
-
-    elif exercise == "Shoulder Press":
-        st.metric("Elbow Angle", f"{st.session_state.get('elbow_angle', 0)}°")
-        _status_pill("Extension", st.session_state.get("extension_status", "N/A"))
-        _status_pill("Back Arch", st.session_state.get("back_arch_status", "N/A"))
-
-    elif exercise == "Lunges":
-        f1, f2 = st.columns(2)
-        f1.metric("Front Knee", f"{st.session_state.get('front_knee_angle', 0)}°")
-        f2.metric("Torso Angle", f"{st.session_state.get('torso_angle', 0)}°")
-        _status_pill("Balance", st.session_state.get("balance_status", "N/A"))
-
-
 def _start_workout_session(exercise_name: str, sets: int, reps: int):
     reset_workout_session()
     st.session_state.exercise_type = exercise_name
@@ -156,6 +98,66 @@ def _start_workout_session(exercise_name: str, sets: int, reps: int):
             st.session_state.audio_to_play, st.session_state.coach_feedback = result
 
     st.rerun()
+
+
+@st.fragment(run_every="1s")
+def live_metrics_hud(context):
+    if context and hasattr(context, "state") and context.state.playing:
+        sync_metrics_update(context)
+
+    exercise = st.session_state.get("exercise_type", "Squats")
+    total_reps = st.session_state.get("reps", 0)
+    current_set_reps = st.session_state.get("current_set_reps", 0)
+    reps_per_set = st.session_state.get("reps_per_set", 10)
+    sets_completed = st.session_state.get("sets_completed", 0)
+    target_sets = st.session_state.get("target_sets", 3)
+
+    pct_completed = min(1.0, sets_completed / target_sets) if target_sets > 0 else 0.0
+
+    with st.container(border=True):
+        st.markdown("#### Live Workout Progress")
+        st.markdown(
+            f"""
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: {int(pct_completed * 100)}%;"></div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Total Reps", f"{total_reps}")
+        c2.metric("Set Reps", f"{current_set_reps} / {reps_per_set}")
+        c3.metric("Sets Done", f"{sets_completed} / {target_sets}")
+
+    with st.container(border=True):
+        st.markdown("#### Live Form Cues")
+        if exercise == "Squats":
+            f1, f2 = st.columns(2)
+            f1.metric("Knee Angle", f"{st.session_state.get('knee_angle', 0)}°")
+            f2.metric("Back Angle", f"{st.session_state.get('back_angle', 0)}°")
+            _status_pill("Depth", st.session_state.get("depth_status", "N/A"))
+
+        elif exercise == "Push-ups":
+            st.metric("Elbow Angle", f"{st.session_state.get('elbow_angle', 0)}°")
+            _status_pill("Alignment", st.session_state.get("body_alignment", "N/A"))
+            _status_pill("Hip Position", st.session_state.get("hip_status", "N/A"))
+
+        elif "Biceps" in str(exercise):
+            st.metric("Elbow Angle", f"{st.session_state.get('elbow_angle', 0)}°")
+            _status_pill("Shoulder", st.session_state.get("shoulder_status", "N/A"))
+            _status_pill("Swing", st.session_state.get("swing_status", "N/A"))
+
+        elif exercise == "Shoulder Press":
+            st.metric("Elbow Angle", f"{st.session_state.get('elbow_angle', 0)}°")
+            _status_pill("Extension", st.session_state.get("extension_status", "N/A"))
+            _status_pill("Back Arch", st.session_state.get("back_arch_status", "N/A"))
+
+        elif exercise == "Lunges":
+            f1, f2 = st.columns(2)
+            f1.metric("Front Knee", f"{st.session_state.get('front_knee_angle', 0)}°")
+            f2.metric("Torso Angle", f"{st.session_state.get('torso_angle', 0)}°")
+            _status_pill("Balance", st.session_state.get("balance_status", "N/A"))
 
 
 def _render_sidebar():
@@ -180,7 +182,7 @@ def _render_sidebar():
             st.rerun()
 
         st.divider()
-        st.markdown("#### Workout Plan")
+        st.markdown("#### Custom Workout")
 
         if not workout_started:
             plan_exercise = st.selectbox("Exercise", options=EXERCISE_OPTIONS, key="plan_exercise")
@@ -229,8 +231,177 @@ def _render_sidebar():
                 st.rerun()
 
 
+def _render_kpi_strip(user_id):
+    summary = get_user_summary(user_id)
+    k1, k2, k3, k4 = st.columns(4, gap="medium")
+    k1.markdown(
+        f"<div class='kpi-card'><div class='kpi-label'>Logged Entries</div>"
+        f"<div class='kpi-value'>{summary['sessions']}</div></div>",
+        unsafe_allow_html=True,
+    )
+    k2.markdown(
+        f"<div class='kpi-card'><div class='kpi-label'>Total Reps</div>"
+        f"<div class='kpi-value'>{summary['total_reps']}</div></div>",
+        unsafe_allow_html=True,
+    )
+    k3.markdown(
+        f"<div class='kpi-card'><div class='kpi-label'>Total Sets</div>"
+        f"<div class='kpi-value'>{summary['total_sets']}</div></div>",
+        unsafe_allow_html=True,
+    )
+    k4.markdown(
+        f"<div class='kpi-card'><div class='kpi-label'>Active Time</div>"
+        f"<div class='kpi-value'>{_format_duration(summary['total_time'])}</div></div>",
+        unsafe_allow_html=True,
+    )
+
+
+def _render_training_studio(user_id):
+    today_name = datetime.now().strftime("%A")
+    today_plan = next(
+        (p for p in WEEKLY_FULL_BODY_PLAN if p["day"] == today_name),
+        WEEKLY_FULL_BODY_PLAN[0],
+    )
+    weekly = get_weekly_exercise_progress(user_id)
+    by_day_exercise = weekly["by_day_exercise"]
+
+    left_col, right_col = st.columns([1.45, 1], gap="large")
+
+    with left_col:
+        st.markdown("#### 🎯 AI Exercise Library (Quick Launch)")
+        # Render the 5 supported exercises cleanly in a 2-column grid
+        for row_start in range(0, len(_EXERCISE_GUIDE), 2):
+            row_items = _EXERCISE_GUIDE[row_start : row_start + 2]
+            grid_cols = st.columns(2, gap="medium")
+            for idx_offset, item in enumerate(row_items):
+                idx = row_start + idx_offset
+                title, ex_name, default_sets, default_reps, desc = item
+                with grid_cols[idx_offset]:
+                    with st.container(border=True):
+                        st.markdown(
+                            f"<div class='exercise-card-title'>{title}</div>"
+                            f"<div class='exercise-card-desc'>{desc}</div>",
+                            unsafe_allow_html=True,
+                        )
+                        st.caption(f"Recommended: {default_sets} sets × {default_reps} reps")
+                        if st.button(
+                            "Train Now 🚀",
+                            key=f"studio_ex_start_{idx}",
+                            width="stretch",
+                        ):
+                            _start_workout_session(ex_name, default_sets, default_reps)
+
+    with right_col:
+        st.markdown(f"#### 📅 Today's Plan — {today_name}")
+        with st.container(border=True):
+            st.markdown(
+                f"<div class='day-card-title'>{today_plan['focus']}</div>"
+                f"<div class='day-card-focus'>Intensity: {today_plan['intensity']}</div>",
+                unsafe_allow_html=True,
+            )
+            if not today_plan["exercises"]:
+                st.info(
+                    "Today is a Rest & Recovery day. Stretch, hydrate, or pick any exercise on the left for a bonus session."
+                )
+            else:
+                for idx, item in enumerate(today_plan["exercises"]):
+                    ex_name = item["name"]
+                    sets = item["sets"]
+                    reps = item["reps"]
+                    logged = by_day_exercise.get((today_name, ex_name))
+                    status_html = (
+                        f"<span class='status-pill status-pill-success'>✅ {logged['reps']} reps</span>"
+                        if logged
+                        else "<span class='status-pill'>⏳ Pending</span>"
+                    )
+                    c_info, c_btn = st.columns([1.7, 1], vertical_alignment="center")
+                    with c_info:
+                        st.markdown(
+                            f"""
+                            <div class="plan-exercise-mini">
+                                <div class="plan-exercise-name">{ex_name}</div>
+                                <div class="plan-exercise-meta">{sets}×{reps} • {item['target']}</div>
+                                <div style="margin-top: 6px;">{status_html}</div>
+                            </div>
+                            """,
+                            unsafe_allow_html=True,
+                        )
+                    with c_btn:
+                        if st.button(
+                            "Start 🚀",
+                            key=f"today_start_{idx}",
+                            width="stretch",
+                        ):
+                            _start_workout_session(ex_name, sets, reps)
+
+        st.markdown("#### 📷 Camera & Form Tips")
+        with st.container(border=True):
+            st.markdown(
+                """
+                <ul class="tips-list">
+                    <li>Place your camera 5–7 ft away so your full body is visible.</li>
+                    <li>Face front for Shoulder Press &amp; Biceps Curls; 45° side angle works best for Squats, Push-ups &amp; Lunges.</li>
+                    <li>Allow browser webcam permission when starting a session for live AI voice cues.</li>
+                </ul>
+                """,
+                unsafe_allow_html=True,
+            )
+
+
+def _render_day_card(day_plan, today_name, by_day_exercise):
+    day_name = day_plan["day"]
+    intensity = day_plan["intensity"]
+    badge_cls = (
+        "status-pill-error"
+        if intensity == "High"
+        else ("status-pill-success" if intensity in ("Light", "Rest") else "status-pill-warning")
+    )
+    today_badge = " <span class='status-pill status-pill-success'>TODAY</span>" if day_name == today_name else ""
+
+    with st.container(border=True):
+        st.markdown(
+            f"""
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                <div class="day-card-title">{day_name}{today_badge}</div>
+                <span class="status-pill {badge_cls}">{intensity}</span>
+            </div>
+            <div class="day-card-focus">{day_plan['focus']}</div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        exercises = day_plan["exercises"]
+        if not exercises:
+            st.caption("Rest, hydration, and light mobility stretching.")
+            return
+
+        for idx, item in enumerate(exercises):
+            ex_name = item["name"]
+            sets = item["sets"]
+            reps = item["reps"]
+            logged = by_day_exercise.get((day_name, ex_name))
+            status_text = f"✅ {logged['reps']} reps" if logged else "⏳ Scheduled"
+            c_left, c_right = st.columns([1.8, 1], vertical_alignment="center")
+            with c_left:
+                st.markdown(
+                    f"""
+                    <div class="plan-exercise-mini">
+                        <div class="plan-exercise-name">{ex_name}</div>
+                        <div class="plan-exercise-meta">{sets}×{reps} • {status_text}</div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+            with c_right:
+                if st.button(
+                    "Start 🚀",
+                    key=f"weekly_start_{day_name}_{idx}",
+                    width="stretch",
+                ):
+                    _start_workout_session(ex_name, sets, reps)
+
+
 def _render_weekly_plan(user_id):
-    st.markdown("### 📅 Week-Wise Full-Body Exercise Plan")
     weekly = get_weekly_exercise_progress(user_id)
     completed_exercises = weekly["completed_exercises"]
     active_days = weekly["active_days"]
@@ -271,12 +442,12 @@ def _render_weekly_plan(user_id):
         <div class="weekly-summary-card">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
                 <div>
-                    <strong style="color: var(--primary-cyan); font-size: 0.92rem;">Full-Body Weekly Coverage (Week of {weekly['week_start']})</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-secondary);">All 5 exercises rotated Monday–Saturday with active recovery &amp; Sunday rest</div>
+                    <strong style="color: var(--primary-cyan); font-size: 0.94rem;">Full-Body Weekly Split (Week of {weekly['week_start']})</strong>
+                    <div style="font-size: 0.82rem; color: var(--text-secondary);">All 5 exercises distributed Monday–Saturday + Sunday recovery</div>
                 </div>
-                <span class="status-pill status-pill-success">{done_count} / {total_count} Exercises Done This Week</span>
+                <span class="status-pill status-pill-success">{done_count} / {total_count} Exercises Done</span>
             </div>
-            <div class="progress-bar-container" style="margin-top: 10px;">
+            <div class="progress-bar-container">
                 <div class="progress-bar-fill" style="width: {pct}%;"></div>
             </div>
             <div class="weekly-day-strip">{''.join(day_chips_html)}</div>
@@ -286,113 +457,27 @@ def _render_weekly_plan(user_id):
         unsafe_allow_html=True,
     )
 
-    tab_labels = [
-        f"{'📍 ' if p['day'] == today_name else ''}{p['day'][:3]}"
-        for p in WEEKLY_FULL_BODY_PLAN
-    ]
-    # Reorder or keep Mon-Sun tabs with Today clearly marked
-    day_tabs = st.tabs(tab_labels)
+    # Render Monday–Saturday in clean 3-column rows, then Sunday recovery card
+    row1_cols = st.columns(3, gap="medium")
+    for col, day_plan in zip(row1_cols, WEEKLY_FULL_BODY_PLAN[:3]):
+        with col:
+            _render_day_card(day_plan, today_name, by_day_exercise)
 
-    for tab, day_plan in zip(day_tabs, WEEKLY_FULL_BODY_PLAN):
-        with tab:
-            day_name = day_plan["day"]
-            intensity = day_plan["intensity"]
-            badge_cls = (
-                "status-pill-error"
-                if intensity == "High"
-                else ("status-pill-success" if intensity in ("Light", "Rest") else "status-pill-warning")
-            )
-            today_tag = " • TODAY" if day_name == today_name else ""
-            st.markdown(
-                f"""
-                <div class="day-plan-header">
-                    <div>
-                        <div class="day-plan-title">{day_name}{today_tag}</div>
-                        <div class="day-plan-focus">Focus: {day_plan['focus']}</div>
-                    </div>
-                    <span class="status-pill {badge_cls}">{intensity} Intensity</span>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
+    st.markdown("<div style='height: 0.5rem;'></div>", unsafe_allow_html=True)
+    row2_cols = st.columns(3, gap="medium")
+    for col, day_plan in zip(row2_cols, WEEKLY_FULL_BODY_PLAN[3:6]):
+        with col:
+            _render_day_card(day_plan, today_name, by_day_exercise)
 
-            exercises = day_plan["exercises"]
-            if not exercises:
-                st.info(
-                    "Rest & Recovery Day: focus on hydration, light stretching, and mobility. "
-                    "You can still launch any custom exercise from the sidebar anytime."
-                )
-                continue
-
-            for idx, item in enumerate(exercises):
-                ex_name = item["name"]
-                sets = item["sets"]
-                reps = item["reps"]
-                target = item["target"]
-                logged = by_day_exercise.get((day_name, ex_name))
-
-                info_col, status_col, action_col = st.columns([2.2, 1.1, 0.9], vertical_alignment="center")
-                with info_col:
-                    st.markdown(
-                        f"""
-                        <div class="plan-exercise-row">
-                            <div class="plan-exercise-name">{ex_name}</div>
-                            <div class="plan-exercise-meta">{sets} Sets × {reps} Reps • Target: {target}</div>
-                        </div>
-                        """,
-                        unsafe_allow_html=True,
-                    )
-                with status_col:
-                    if logged:
-                        st.markdown(
-                            f"<span class='status-pill status-pill-success'>✅ {logged['reps']} reps logged</span>",
-                            unsafe_allow_html=True,
-                        )
-                    else:
-                        st.markdown(
-                            "<span class='status-pill'>⏳ Scheduled</span>",
-                            unsafe_allow_html=True,
-                        )
-                with action_col:
-                    if st.button(
-                        "Start 🚀",
-                        key=f"weekly_start_{day_name}_{idx}",
-                        width="stretch",
-                    ):
-                        _start_workout_session(ex_name, sets, reps)
+    st.markdown("<div style='height: 0.5rem;'></div>", unsafe_allow_html=True)
+    _render_day_card(WEEKLY_FULL_BODY_PLAN[6], today_name, by_day_exercise)
 
 
 def _render_analytics(user_id, username):
-    st.markdown("### 📊 Workout History & Analytics")
-    summary = get_user_summary(user_id)
-
-    k1, k2, k3, k4 = st.columns(4)
-    k1.markdown(
-        f"<div class='kpi-card'><div class='kpi-label'>Logged Entries</div>"
-        f"<div class='kpi-value'>{summary['sessions']}</div></div>",
-        unsafe_allow_html=True,
-    )
-    k2.markdown(
-        f"<div class='kpi-card'><div class='kpi-label'>Total Reps</div>"
-        f"<div class='kpi-value'>{summary['total_reps']}</div></div>",
-        unsafe_allow_html=True,
-    )
-    k3.markdown(
-        f"<div class='kpi-card'><div class='kpi-label'>Total Sets</div>"
-        f"<div class='kpi-value'>{summary['total_sets']}</div></div>",
-        unsafe_allow_html=True,
-    )
-    k4.markdown(
-        f"<div class='kpi-card'><div class='kpi-label'>Active Time</div>"
-        f"<div class='kpi-value'>{_format_duration(summary['total_time'])}</div></div>",
-        unsafe_allow_html=True,
-    )
-
-    st.markdown("<div style='margin-top: 1rem;'></div>", unsafe_allow_html=True)
     history_rows = get_users_exercises(user_id, username)
 
     if not history_rows:
-        st.info("No workout history found yet. Complete a workout to see your stats here!")
+        st.info("No workout history found yet. Complete a workout to see your charts and daily logs here!")
         return
 
     df = pd.DataFrame(
@@ -415,18 +500,20 @@ def _render_analytics(user_id, username):
 
     chart_col, table_col = st.columns([1, 1.35], gap="large")
     with chart_col:
-        st.markdown("##### Reps by Exercise")
-        by_exercise = filtered_df.groupby("Exercise")["Reps"].sum().sort_values(ascending=False)
-        st.bar_chart(by_exercise)
+        with st.container(border=True):
+            st.markdown("##### Reps by Exercise")
+            by_exercise = filtered_df.groupby("Exercise")["Reps"].sum().sort_values(ascending=False)
+            st.bar_chart(by_exercise)
 
     with table_col:
-        st.markdown("##### Daily Breakdown")
-        agg_df = (
-            filtered_df.groupby(["Date", "Exercise"], as_index=False)
-            .agg({"Reps": "sum", "Sets": "sum", "Time (sec)": "sum"})
-            .sort_values(by="Date", ascending=False)
-        )
-        st.dataframe(agg_df, width="stretch", hide_index=True)
+        with st.container(border=True):
+            st.markdown("##### Daily Breakdown")
+            agg_df = (
+                filtered_df.groupby(["Date", "Exercise"], as_index=False)
+                .agg({"Reps": "sum", "Sets": "sum", "Time (sec)": "sum"})
+                .sort_values(by="Date", ascending=False)
+            )
+            st.dataframe(agg_df, width="stretch", hide_index=True)
 
 
 def main():
@@ -464,23 +551,27 @@ def main():
     workout_started = st.session_state.get("workout_started", False)
     pill_class = "status-pill-success" if workout_started else "status-pill-warning"
     pill_text = "AI SENSOR ACTIVE" if workout_started else "READY TO TRAIN"
+    today_name = datetime.now().strftime("%A")
 
-    st.markdown(
-        f"""
-        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 0.5rem;">
-            <div>
-                <h1 class="hero-title">APNA AI GYM COACH</h1>
-                <p class="hero-subtitle">Real-time Computer Vision Pose Detection &amp; Proactive AI Voice Coaching</p>
+    head_left, head_right = st.columns([2.3, 1], vertical_alignment="center")
+    with head_left:
+        st.markdown(
+            """
+            <h1 class="hero-title">APNA AI GYM COACH</h1>
+            <p class="hero-subtitle">Real-time Computer Vision Pose Detection &amp; Proactive AI Voice Coaching</p>
+            """,
+            unsafe_allow_html=True,
+        )
+    with head_right:
+        st.markdown(
+            f"""
+            <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
+                <span class="status-pill">📅 {today_name}</span>
+                <span class="status-pill {pill_class}"><span class="pulse-dot"></span> {pill_text}</span>
             </div>
-            <div>
-                <span class="status-pill {pill_class}">
-                    <span class="pulse-dot"></span> {pill_text}
-                </span>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+            """,
+            unsafe_allow_html=True,
+        )
 
     if st.session_state.get("audio_to_play"):
         autoplay_audio(st.session_state.audio_to_play)
@@ -501,54 +592,38 @@ def main():
             unsafe_allow_html=True,
         )
 
-    if not workout_started:
-        st.markdown(
-            """
-            <div class="welcome-card">
-                <div style="display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, #00F2FE 0%, #3B82F6 100%); box-shadow: 0 0 20px rgba(0, 242, 254, 0.4); font-size: 1.9rem; margin-bottom: 0.9rem;">
-                    🎯
-                </div>
-                <h2 style="margin-bottom: 8px;">Set Up Your Workout Plan</h2>
-                <p style="color: var(--text-secondary); max-width: 560px; margin: 0 auto 1.1rem auto;">
-                    Choose your exercise, target sets, and reps per set in the sidebar, then click <strong>Start Workout</strong> to activate live AI pose tracking and voice coaching.
-                </p>
-                <div class="step-badges">
-                    <div class="step-badge">1️⃣ Select Exercise</div>
-                    <div class="step-badge">2️⃣ Set Target Sets &amp; Reps</div>
-                    <div class="step-badge">3️⃣ Start AI Coach 🚀</div>
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+    user_id = st.session_state.get("user_id")
+    username = st.session_state.get("username")
 
-        cols = st.columns(len(_EXERCISE_GUIDE), gap="small")
-        for col, (title, desc) in zip(cols, _EXERCISE_GUIDE):
-            col.markdown(
-                f"<div class='exercise-card'><div class='exercise-card-title'>{title}</div>"
-                f"<div class='exercise-card-desc'>{desc}</div></div>",
-                unsafe_allow_html=True,
-            )
-    else:
+    if workout_started:
         cam_col, hud_col = st.columns([1.45, 1], gap="large")
         with cam_col:
-            context = webrtc_streamer(
-                key="exercise-analysis",
-                mode=WebRtcMode.SENDRECV,
-                video_processor_factory=VideoProcessorClass,
-                rtc_configuration=RTC_CONFIGURATION,
-                media_stream_constraints={"video": True, "audio": False},
-                async_processing=True,
-            )
-            inject_webrtc_styles()
+            with st.container(border=True):
+                st.markdown(f"#### 🎥 Live AI Camera — {st.session_state.get('exercise_type')}")
+                context = webrtc_streamer(
+                    key="exercise-analysis",
+                    mode=WebRtcMode.SENDRECV,
+                    video_processor_factory=VideoProcessorClass,
+                    rtc_configuration=RTC_CONFIGURATION,
+                    media_stream_constraints={"video": True, "audio": False},
+                    async_processing=True,
+                )
+                inject_webrtc_styles()
         with hud_col:
             live_metrics_hud(context)
+    else:
+        _render_kpi_strip(user_id)
+        st.markdown("<div style='height: 0.75rem;'></div>", unsafe_allow_html=True)
 
-    st.divider()
-    if not workout_started:
-        _render_weekly_plan(st.session_state.get("user_id"))
-        st.divider()
-    _render_analytics(st.session_state.get("user_id"), st.session_state.get("username"))
+        tab_studio, tab_weekly, tab_analytics = st.tabs(
+            ["🏋️ Training Studio", "📅 Weekly Full-Body Plan", "📊 Progress & Analytics"]
+        )
+        with tab_studio:
+            _render_training_studio(user_id)
+        with tab_weekly:
+            _render_weekly_plan(user_id)
+        with tab_analytics:
+            _render_analytics(user_id, username)
 
 
 if __name__ == "__main__":
